@@ -1,0 +1,357 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\e}{\operatorname{e}}
+
+\title{\textbf{Spectral Decomposition, Cross-Arm Coupling, and Precision Trace Divergence of the Two-Arm Tur\'an--Kubilius Matrix for $n(n+h)$}}
+
+\author{Leonardo Arzeno}
+\date{December 25, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Let $h \ge 2$ be a fixed even integer, $X \ge 3$, $z = X^\theta$ with $\theta \in (0, 1)$, and let $\mathcal{P}_h(z) = \{p \le z : p \text{ prime},\; p \nmid h\}$ with $M = |\mathcal{P}_h(z)|$. We study the $M \times M$ normalized divisibility Gram matrix $\mathbf{G}^{(2)}(X, z)$ of the two-arm prime indicators $\mathbf{1}_{p \mid n(n+h)}$ over $n \in \{1, \dots, X\}$, which governs the variance of strongly additive functions evaluated on $n(n+h)$. Because no $p \in \mathcal{P}_h(z)$ divides both $n$ and $n+h$, the matrix admits the exact decomposition $\mathbf{G}^{(2)} = \mathbf{D} + \mathbf{\Delta}_{\mathrm{same}} + \mathbf{\Delta}_{\mathrm{cruz}}$, where $\mathbf{\Delta}_{\mathrm{same}}$ reproduces the classical Hilbert--Schmidt integral operator of Kubilius, Hildebrand, Elliott, and Lee, while $\mathbf{\Delta}_{\mathrm{cruz}}$ records the cross-arm collisions $p \mid n,\; q \mid (n+h)$.
+
+We establish three results. First, by an exact antithetic symmetry $r_{p,q} + r_{q,p} = pq - h$ of the cross-arm CRT residues ($p, q > h$), we derive a universal closed-form variance profile
+\[
+V(t) := t\,\min\bigl(\{1/t\},\, 1 - \{1/t\}\bigr)\,\bigl|1 - 2\{1/t\}\bigr| \qquad \bigl(t = pq/X > 0\bigr),
+\]
+which vanishes at every half-integer reciprocal $pq = 2X/m$ (in particular creating an antithetic well between $X$ and $2X$ with an exact zero at $pq = 2X$) and transitions above $pq > 2X$ to $1 - 2X/(pq)$, restoring half the finite-sample variance of a Marchenko--Pastur i.i.d.\ covariance matrix. Second, using the trilinear Kloosterman-fraction bound of Bettin and Chandee~\cite{BettinChandee2018}, we prove unconditionally that for every $\theta \in \bigl(\tfrac{1}{2},\, \tfrac{17}{33}\bigr)$: (i)~$\|\mathbf{\Delta}_{\mathrm{cruz}}(X, X^\theta)\|_2 \ll (\log X)^{-1} + X^{-\delta} \to 0$, so the optimal Tur\'an--Kubilius constant and the entire extreme spectrum of $\mathbf{G}^{(2)}(X, X^\theta)$ coincide asymptotically with the single-arm Kubilius--Hildebrand--Lee spectrum; and (ii)~simultaneously, $\|\mathbf{\Delta}_{\mathrm{cruz}}\|_F^2 \sim \frac{\pi(z)^2}{2X} \to \infty$ (in sharp contrast to the off-diagonal Hilbert--Schmidt bound $\|\mathbf{\Delta}_{\mathrm{same}}\|_F = O_\theta(1)$), forcing the cross-arm precision-matrix trace excess $\Tr\bigl((\mathbf{G}^{(2)})^{-1} - \mathbf{G}_{\mathrm{same}}^{-1}\bigr)$ to diverge polynomially like $\frac{\pi(z)^2}{2X}$. Third, exact numerical computations up to $X = 10^{18}$ using 128-bit arithmetic ($72$ million pairs across $t \in (0.2, 100]$ at $X = 10^{15}$ and $X = 10^{18}$, plus $260.3$ million pairs in the antithetic well $1 < pq/X \le 1.74$ at $X = 10^{12}$ matching $V(t)$ to $+0.0008\%$, full-matrix spectra up to $X = 10^8$, $M = 19{,}243$, and the complete super-hyperbolic block $p \in (\sqrt{X}, X^{2/3}]$ at $X = 10^9$, $M = 75{,}097$) match the universal profile $V(t)$ to $3$--$5$ decimal places across $t \in (0.2, 100]$ at $X = 10^{18}$ (maximum deviation $+0.00062$ on $(40, 100]$), show that $\lambda_{\max}(\mathbf{\Delta}_{\mathrm{cruz}})$ continues to decay toward the Wigner edge beyond $\theta = 17/33$, and reveal an arithmetic edge excess over an identical-magnitude random-sign null model --- ranging from $+2.7\%$ to $+12.5\%$ at $u = 1.50$ and reaching $+22.0\%$ to $+25.8\%$ for $u \in \{1.25, 1.35\}$ ($X \ge 10^5$) --- driven by large primes with ultra-smooth $p \pm 1$ (ranked \#1 and \#2 out of all $\varphi(210) = 48$ reduced residue classes modulo $210$ on consecutive $5{,}000$-prime blocks across $X = 10^6$ through $10^{18}$).
+\end{abstract}
+
+\noindent\textbf{Keywords:} Tur\'an--Kubilius inequality, shifted additive functions, divisibility Gram matrix, Kloosterman fractions, precision matrix, Marchenko--Pastur transition, smooth shifted primes.
+
+\noindent\textbf{MSC 2020:} 11N37, 11K65, 11L05, 15B52.
+
+\section{Introduction and Main Results}
+
+The Tur\'an--Kubilius inequality bounds the variance of an additive arithmetic function $f$ on $\{1, \dots, X\}$ in terms of the independent probabilistic model of Kubilius~\cite{Kubilius1964,Elliott1979}. For strongly additive functions supported on primes $p \le z = X^{1/u}$ ($u \ge 1$), the sharp constant is the largest eigenvalue $\lambda_{\max}(\mathbf{G}^{(1)}(X, z))$ of the normalized prime-divisibility Gram matrix
+\begin{equation}\label{eq:G1}
+\mathbf{G}^{(1)}_{pq}(X, z) := \frac{1}{X} \sum_{n=1}^{X} \tilde{x}_p^{(1)}(n)\,\tilde{x}_q^{(1)}(n), \qquad \tilde{x}_p^{(1)}(n) := \frac{\mathbf{1}_{p \mid n} - \frac{1}{p}}{\sqrt{\frac{1}{p}(1 - \frac{1}{p})}}.
+\end{equation}
+Kubilius~\cite{Kubilius1983a,Kubilius1983b,Kubilius1985}, Hildebrand~\cite{Hildebrand1983}, Elliott~\cite{Elliott1985}, and Lee~\cite{Lee1992} showed that the off-diagonal part $\mathbf{\Delta}^{(1)}(X, z) = \mathbf{G}^{(1)}(X, z) - \mathbf{D}^{(1)}$ is governed by the smooth Hilbert--Schmidt integral operator with kernel $-\mathbf{1}_{s+t > 1}$ on $L^2([0, 1/u])$, yielding the optimal constant $3/2$ as $u \to 1^+$ and $\lambda_{\min} \to 0$ along the eigenvector $f(p) = \log p$. Notably, for any fixed $u > 1$, the single-arm off-diagonal operator remains uniformly Hilbert--Schmidt ($\|\mathbf{\Delta}^{(1)}\|_F = O_u(1)$) as $X \to \infty$ --- vastly more orthogonal in off-diagonal Frobenius norm than an i.i.d.\ sample covariance matrix of dimension $M = \pi(z)$ on $X$ samples, whose off-diagonal Frobenius norm squared diverges like $M^2/X$ by the Marchenko--Pastur law as soon as $M > \sqrt{X}$. (By contrast, the diagonal defect $1 - D_{pp}^{(1)}$ still causes the full trace $\Tr((\mathbf{G}^{(1)})^{-1} - \mathbf{I})$ to diverge like $\gg \pi(z)^2/X$ for $u < 2$; see Remark~\ref{rem:diag}.)
+
+In this paper we analyze the corresponding \emph{two-arm} Gram matrix for the shifted quadratic $n(n+h)$, where $h \ge 2$ is a fixed even integer. Let $\mathcal{P}_h(z) = \{p \le z : p \text{ prime},\; p \nmid h\}$ and $M = |\mathcal{P}_h(z)|$. For $p \in \mathcal{P}_h(z)$, set $\mu_p := 2/p$, $\sigma_p := \sqrt{\mu_p(1 - \mu_p)}$, and define the normalized two-arm prime channel
+\begin{equation}\label{eq:x2}
+\tilde{x}_p^{(2)}(n) := \frac{\mathbf{1}_{p \mid n(n+h)} - \mu_p}{\sigma_p}, \qquad \mathbf{G}^{(2)}_{pq}(X, z) := \frac{1}{X} \sum_{n=1}^{X} \tilde{x}_p^{(2)}(n)\,\tilde{x}_q^{(2)}(n).
+\end{equation}
+On a full primorial period $X = \prod_{p \in \mathcal{P}_h(z)} p$, the Chinese Remainder Theorem gives $\mathbf{G}^{(2)} = \mathbf{I}_M$ identically. On a short window $X \ll \prod p$, however, the fact that $\gcd(n, n+h) \mid h$ implies $\mathbf{1}_{p \mid n(n+h)} = A_p(n) + B_p(n)$ with $A_p(n) = \mathbf{1}_{p \mid n}$ and $B_p(n) = \mathbf{1}_{p \mid (n+h)}$ disjoint, yielding an exact algebraic decomposition:
+\begin{equation}\label{eq:decomp}
+\mathbf{G}^{(2)}(X, z) = \mathbf{D}(X, z) + \mathbf{\Delta}_{\mathrm{same}}(X, z) + \mathbf{\Delta}_{\mathrm{cruz}}(X, z).
+\end{equation}
+Here $\mathbf{D}$ is diagonal with entries $1 + O(p/X)$, $\mathbf{\Delta}_{\mathrm{same}}$ collects the same-arm products $A_p A_q + B_p B_q$ (centered and normalized by $\sigma_p \sigma_q$), and $\mathbf{\Delta}_{\mathrm{cruz}}$ collects the cross-arm collisions $C_{pq}(X) := \#\{n \le X : p \mid n,\; q \mid (n+h)\} + \#\{n \le X : q \mid n,\; p \mid (n+h)\}$:
+\begin{equation}\label{eq:Dcruz}
+(\mathbf{\Delta}_{\mathrm{cruz}})_{pq} := \frac{\frac{1}{X} C_{pq}(X) - \frac{c_p/q + c_q/p}{X} + \frac{2}{pq}}{\sigma_p \sigma_q} \qquad (p \neq q), \qquad (\mathbf{\Delta}_{\mathrm{cruz}})_{pp} := 0,
+\end{equation}
+where $c_p := \#\{n \le X : p \mid n\} + \#\{n \le X : p \mid (n+h)\} = \frac{2X}{p} + O(1)$.
+
+Observe first that in $\mathbf{\Delta}_{\mathrm{same}}$, the factor $2$ from the two arms and the normalization $\sigma_p \sigma_q \approx 2/\sqrt{pq}$ cancel identically ($2 \cdot \frac{1}{2} = 1$), so $\mathbf{G}_{\mathrm{same}} := \mathbf{D} + \mathbf{\Delta}_{\mathrm{same}}$ has the \emph{exact same} Kubilius--Hildebrand smooth hyperbolic limit as $\mathbf{G}^{(1)}$ (up to $O(1/\log X)$ from the missing primes $p \mid h$ and the factor $(1 - 2/p)^{-1/2}$). By contrast, $\mathbf{\Delta}_{\mathrm{cruz}}$ is governed by the modular inverses $-h \overline{p} \pmod q$.
+
+\begin{lemma}[Antithetic residue symmetry and universal variance profile]\label{lem:antithetic}
+Let $h \ge 2$ be even and let $p, q \in \mathcal{P}_h(z)$ be distinct primes with $p, q > h$. Let $r_{p,q} \in \{1, \dots, pq - 1\}$ be the unique residue satisfying $r_{p,q} \equiv 0 \pmod p$ and $r_{p,q} \equiv -h \pmod q$, and similarly $r_{q,p}$ with $p, q$ swapped. Then:
+\begin{enumerate}
+    \item $r_{p,q} + r_{q,p} = pq - h$.
+    \item Write $X / (pq) = k + \beta$ with $k = \lfloor X / (pq) \rfloor \ge 0$ and $\beta = \{X/(pq)\} \in [0, 1)$. For $pq > h$, the cross-arm count $C_{pq}(X)$ takes at most two values:
+    \[
+    C_{pq}(X) = \begin{cases}
+    2k + \mathbf{1}(r_{p,q} \le \beta pq) + \mathbf{1}(r_{q,p} \le \beta pq) \in \{2k, 2k+1\} & \text{if } \beta < \frac{1}{2} - \frac{h}{2pq},\\[4pt]
+    2k + 1 + \mathbf{1}\bigl(r_{p,q} \in [(1-\beta)pq - h,\, \beta pq]\bigr) \in \{2k+1, 2k+2\} & \text{if } \beta > \frac{1}{2}.
+    \end{cases}
+    \]
+    \item If $r_{p,q} / (pq)$ were uniformly distributed on $[0, 1)$, then the scaled variance $2X \cdot \E[(\mathbf{\Delta}_{\mathrm{cruz}})_{pq}^2]$ would equal, up to $O(p^{-1} + q^{-1} + h/(pq))$, the universal function
+    \begin{equation}\label{eq:V}
+    V(t) := t\,\min\bigl(\{1/t\},\, 1 - \{1/t\}\bigr)\,\bigl|1 - 2\{1/t\}\bigr|, \qquad t := \frac{pq}{X} > 0.
+    \end{equation}
+\end{enumerate}
+\end{lemma}
+
+In particular, $V(t) = 1 - 2/t$ for $t > 2$, $V(t) = (2 - t)(1 - 1/t)$ for $1 < t \le 2$ (peaking at $3 - 2\sqrt{2} \approx 0.1716$ at $t = \sqrt{2}$ and vanishing identically at $t = 1$ and $t = 2$), and $V(t) = O(t)$ for $t \le 1$ with exact zeros at every $t = 2/m$ ($m \in \N$).
+
+Our main unconditional theorems establish \emph{rigorously} for the deterministic arithmetic matrix $\mathbf{\Delta}_{\mathrm{cruz}}$ throughout the super-hyperbolic window $\theta \in \bigl(\tfrac{1}{2},\, \tfrac{17}{33}\bigr)$ that its operator norm vanishes while its global second moment and cross-arm precision trace obey the asymptotic law $\pi(z)^2/(2X)$:
+
+\begin{theorem}[Spectral norm vanishing above the hyperbola]\label{thm:spec}
+Let $h \ge 2$ be a fixed even integer and fix $\theta \in \bigl(0,\, \tfrac{17}{33}\bigr)$. Set $z = X^\theta$. Then there exists $\delta = \delta(\theta) > 0$ such that
+\begin{equation}\label{eq:spec_bound}
+\bigl\|\mathbf{\Delta}_{\mathrm{cruz}}(X, z)\bigr\|_2 \;\ll_{h, \theta}\; \frac{1}{\log X} + X^{-\delta} \;\longrightarrow\; 0 \qquad (X \to \infty).
+\end{equation}
+In particular, for $\theta \in \bigl(\tfrac{1}{2},\, \tfrac{17}{33}\bigr)$, every dyadic block $p \sim P,\; q \sim Q$ ($P, Q \le z$) with $PQ > 4X$ satisfies $\|\widetilde{\mathbf{\Delta}}_{P,Q}\|_2 \ll_{h, \theta, \varepsilon} X^{(33\theta - 17)/30 + \varepsilon}$.
+\end{theorem}
+
+\begin{theorem}[Second moment asymptotic and cross-arm precision trace divergence]\label{thm:frob}
+Let $h \ge 2$ be a fixed even integer and fix $\theta \in \bigl(\tfrac{1}{2},\, \tfrac{17}{33}\bigr)$, $z = X^\theta$. Then as $X \to \infty$:
+\begin{equation}\label{eq:frob_asymp}
+\begin{split}
+\bigl\|\mathbf{\Delta}_{\mathrm{cruz}}(X, z)\bigr\|_F^2 = \Tr\bigl(\mathbf{\Delta}_{\mathrm{cruz}}^2\bigr)
+&= \bigl(1 + o(1)\bigr)\frac{1}{2X} \sum_{\substack{p, q \in \mathcal{P}_h(z) \\ p \neq q}} V\!\left(\frac{pq}{X}\right) \\
+&= \bigl(1 + o(1)\bigr)\frac{\pi(z)^2}{2X} \;\asymp\; \frac{X^{2\theta - 1}}{(\log X)^2} \;\longrightarrow\; \infty,
+\end{split}
+\end{equation}
+whereas the same-arm off-diagonal perturbation remains uniformly Hilbert--Schmidt: $\|\mathbf{\Delta}_{\mathrm{same}}(X, z)\|_F = O_\theta(1)$. Moreover, the cross-arm precision-matrix trace excess satisfies
+\begin{equation}\label{eq:trace_div}
+\Tr\Bigl(\bigl(\mathbf{G}^{(2)}\bigr)^{-1} - \mathbf{G}_{\mathrm{same}}^{-1}\Bigr) = \bigl(1 + o(1)\bigr)\,\frac{\pi(z)^2}{2X} \;\longrightarrow\; \infty.
+\end{equation}
+\end{theorem}
+
+\begin{remark}[Diagonal defect in $\Tr(\mathbf{G}_{\mathrm{same}}^{-1} - \mathbf{I}_M)$]\label{rem:diag}
+We emphasize that~\eqref{eq:trace_div} measures the \emph{excess} over $\mathbf{G}_{\mathrm{same}}^{-1}$ rather than $\Tr(\mathbf{G}_{\mathrm{same}}^{-1} - \mathbf{I}_M)$ itself. Indeed, for $p > h$ an exact calculation gives
+\[
+1 - D_{pp} = \frac{\bigl[(X \bmod p) + ((X+h)\bmod p) - h\bigr](1 - 4/p)}{2X(1 - 2/p)}.
+\]
+Since $(\mathbf{G}_{\mathrm{same}}^{-1})_{pp} \ge 1/D_{pp} \ge 1 + (1 - D_{pp})$ for positive-definite $\mathbf{G}_{\mathrm{same}}$, and since every integer $\le X + h$ has at most one prime factor in $(z/2, z]$ when $\theta > \tfrac{1}{2}$, the remainders $X \bmod p$ over $p \in (z/2, z]$ are pairwise distinct on a large subset, forcing $\sum_{p \in (z/2, z]} (X \bmod p) \ge N_1(N_1 - 1)/2$ ($N_1 = \pi(z) - \pi(z/2)$) and hence $\Tr(\mathbf{G}_{\mathrm{same}}^{-1} - \mathbf{I}_M) \ge (1 - o(1))\frac{\pi(z)^2}{8X} \to \infty$ (and similarly for $\mathbf{G}^{(1)}$). Thus the structural distinction between single-arm and two-arm coupling lies in the \emph{off-diagonal} Frobenius norm ($\|\mathbf{\Delta}_{\mathrm{same}}\|_F = O_\theta(1)$ vs.\ $\|\mathbf{\Delta}_{\mathrm{cruz}}\|_F \to \infty$) and in the exact cross-arm excess~\eqref{eq:trace_div}. Note also that in~\eqref{eq:frob_asymp}, the pairs with $pq \le 2X$ contribute $o(1)$ to both sums, so~\eqref{eq:frob_asymp} proves the asymptotic regime $V(t) \to 1$, whereas the fine profile $V(t)$ across $t \in (0, 2]$ is verified bin-by-bin in Section~\ref{sec:num}.
+\end{remark}
+
+\begin{corollary}[Optimal two-arm Tur\'an--Kubilius constant]\label{cor:tk}
+Fix $h \ge 2$ even and $\theta \in \bigl(0,\, \tfrac{17}{33}\bigr)$, $z = X^\theta$. Uniformly over all eigenvalues $1 \le k \le M$ ordered monotonically,
+\[
+\bigl|\lambda_k\bigl(\mathbf{G}^{(2)}(X, z)\bigr) - \lambda_k\bigl(\mathbf{G}_{\mathrm{same}}(X, z)\bigr)\bigr| \;\le\; \bigl\|\mathbf{\Delta}_{\mathrm{cruz}}(X, z)\bigr\|_2 \;\longrightarrow\; 0.
+\]
+Consequently, the optimal Tur\'an--Kubilius constant and the minimum eigenvalue for strongly additive functions evaluated on $n(n+h)$ supported on primes $p \le X^\theta$ coincide asymptotically with the single-arm Kubilius--Hildebrand--Lee extreme spectrum.
+\end{corollary}
+
+\begin{remark}[Relation to Marchenko--Pastur and recent Kloosterman-fraction bounds]
+For an i.i.d.\ sample covariance matrix $\widehat{\mathbf{\Sigma}}_{\mathrm{i.i.d.}}$ of $M = \pi(z)$ independent variables on $X$ samples, one always has $\E\|\widehat{\mathbf{\Sigma}} - \mathbf{I}\|_F^2 = M(M-1)/X \sim M^2/X$ and $\|\widehat{\mathbf{\Sigma}} - \mathbf{I}\|_2 \approx 2\sqrt{M/X}$. Thus the divergence $M^2/(2X) \to \infty$ in Theorem~\ref{thm:frob} is \emph{not} a mysterious violation of random matrix theory; rather, the single-arm off-diagonal matrix $\mathbf{\Delta}^{(1)}$ is \emph{super-orthogonal} (fixed phase $r_{pq} = 0$, keeping $\|\mathbf{\Delta}^{(1)}\|_F = O(1)$), and the additive shift $+h$ destroys this super-orthogonality above $pq > 2X$ via modular-inverse phase scrambling, restoring half the Marchenko--Pastur finite-sample variance. On the analytic side, the trilinear Kloosterman-fraction program initiated by Duke--Friedlander--Iwaniec~\cite{DukeFriedlanderIwaniec1997} and Bettin--Chandee~\cite{BettinChandee2018} has recently been sharpened by Dong--Robles--Zeindler~\cite{DongRoblesZeindler2026}, Wright~\cite{Wright2026}, and Pascadi~\cite{Pascadi2026}. Adapting those bounds to handle the smooth phase perturbation $-vaX/(pq)$ (the analogue of Remark~1 of~\cite{BettinChandee2018}) could potentially extend Theorems~\ref{thm:spec}--\ref{thm:frob} and Corollary~\ref{cor:tk} beyond $\theta = 17/33$, which we leave for future work.
+\end{remark}
+
+\section{Proof of Lemma~\ref{lem:antithetic}}
+
+\begin{proof}
+Since $p, q \in \mathcal{P}_h(z)$ are distinct primes with $p, q > h$, we have $p \nmid h$, $q \nmid h$, and $\gcd(p, q) = 1$. By the Chinese Remainder Theorem there is a unique $r_{p,q} \in \{1, \dots, pq - 1\}$ with $r_{p,q} \equiv 0 \pmod p$ and $r_{p,q} \equiv -h \pmod q$. Could $r_{p,q} \ge pq - h$? If $r_{p,q} = pq - t$ with $1 \le t \le h$, then $p \mid r_{p,q} \implies p \mid t$, which is impossible since $p > h \ge t$. Hence $1 \le r_{p,q} \le pq - h - 1$. Setting $s := pq - h - r_{p,q}$, we obtain $1 \le s \le pq - 1$, $s \equiv -h \pmod p$, and $s \equiv 0 \pmod q$, whence $s = r_{q,p}$ by uniqueness, proving~(1).
+
+For~(2), write $X = k pq + \beta pq$ with $k = \lfloor X/(pq) \rfloor$ and $\beta = \{X/(pq)\} \in [0, 1)$. Each residue class $r_{p,q}, r_{q,p} \in \{1, \dots, pq - 1\}$ occurs exactly $k$ times in $\{1, \dots, k pq\}$ and once more in $(k pq, X]$ if and only if $r \le \beta pq$. Thus $C_{pq}(X) = 2k + \mathbf{1}(r_{p,q} \le \beta pq) + \mathbf{1}(r_{q,p} \le \beta pq)$. If $\beta < \frac{1}{2} - \frac{h}{2pq}$, then $r_{p,q} + r_{q,p} = pq - h > 2\beta pq$, so both indicators cannot simultaneously be $1$; hence $C_{pq}(X) \in \{2k, 2k+1\}$. If $\beta > \frac{1}{2}$, then $r_{p,q} + r_{q,p} = pq - h < 2\beta pq$, so at least one of $r_{p,q}, r_{q,p}$ is $\le \beta pq$, and both are $\le \beta pq$ if and only if $pq - h - \beta pq \le r_{p,q} \le \beta pq$, giving $C_{pq}(X) = 2k + 1 + \mathbf{1}(r_{p,q} \in [(1-\beta)pq - h,\, \beta pq])$.
+
+For~(3), note that $C_{pq}(X) - \frac{2X}{pq} = (C_{pq}(X) - 2k) - 2\beta$ and $\sigma_p \sigma_q = \frac{2}{\sqrt{pq}}(1 + O(p^{-1} + q^{-1}))$. Under uniform $U = r_{p,q}/(pq) \sim \operatorname{Unif}[0, 1)$ (neglecting $h/(pq)$): if $\beta \in [0, \tfrac{1}{2}]$, $C_{pq} - 2k \sim \operatorname{Bernoulli}(2\beta)$ has variance $2\beta(1 - 2\beta)$; if $\beta \in (\tfrac{1}{2}, 1)$, $C_{pq} - 2k - 1 \sim \operatorname{Bernoulli}(2\beta - 1)$ has variance $(2\beta - 1)(2 - 2\beta) = 2(1 - \beta)(2\beta - 1)$. Dividing by $X^2 \cdot \frac{4}{pq} = \frac{4X}{t}$ (where $t = pq/X$) and multiplying by $2X$ gives $t \cdot \min(\beta, 1 - \beta)\,|1 - 2\beta| = V(t)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:spec}}
+
+\begin{proof}
+Since $c_p = \frac{2X}{p} + O(1)$, replacing $\frac{c_p/q + c_q/p}{X}$ by $\frac{4}{pq}$ changes $(\mathbf{\Delta}_{\mathrm{cruz}})_{pq}$ by $O\bigl(\frac{\sqrt{pq}}{X}(\frac{1}{p} + \frac{1}{q})\bigr) = O\bigl(\frac{1}{X}(\sqrt{q/p} + \sqrt{p/q})\bigr)$. The Frobenius norm squared of this remainder over $p, q \le z$ is $\ll \frac{1}{X^2}\sum_{p, q \le z} \frac{q}{p} \ll \frac{z^2 \log\log z}{X^2 \log z} \ll X^{2\theta - 2} \to 0$. Similarly, the finite set of rows/columns with $\min(p, q) \le h$ has Frobenius norm $O_h(z / X) \to 0$. It therefore suffices to bound the operator norm of the matrix $\widetilde{\mathbf{\Delta}}$ on $h < p, q \le z$ with entries
+\[
+\widetilde{\Delta}_{pq} := \frac{\sqrt{pq}}{2X}\,\Bigl(C_{pq}(X) - \frac{2X}{pq}\Bigr) \qquad (p \neq q),
+\]
+absorbing $(1 - 2/p)^{-1/2}$ into the arbitrary unit vectors $c, d \in \C^M$ (which rescales $\|c\|_2, \|d\|_2$ by $O(1)$).
+
+Partition $h < p, q \le z$ into $O((\log X)^2)$ dyadic boxes $p \sim P$, $q \sim Q$ ($P \in [h, z]$, $Q \in [h, z]$).
+
+\medskip\noindent\textbf{Region I ($PQ \le 4X$).}
+For every $p \sim P, q \sim Q$, $|C_{pq}(X) - \frac{2X}{pq}| \le 2$, so the Frobenius norm of the dyadic block $\widetilde{\mathbf{\Delta}}_{P,Q}$ satisfies
+\[
+\bigl\|\widetilde{\mathbf{\Delta}}_{P,Q}\bigr\|_2 \;\le\; \bigl\|\widetilde{\mathbf{\Delta}}_{P,Q}\bigr\|_F \;\ll\; \frac{1}{X}\left(\sum_{p \sim P}\sum_{q \sim Q} pq\right)^{1/2} \;\ll\; \frac{PQ}{X\sqrt{\log P \cdot \log Q}}.
+\]
+Let $P = 2^a$, $Q = 2^b$, and group boxes by the anti-diagonal index $m := \lfloor \log_2(4X) \rfloor - (a + b) \ge 0$ (so $PQ \asymp 2^{-m} X$). For each fixed $m \ge 0$, the blocks $\widetilde{\mathbf{\Delta}}_{2^a, 2^b}$ with $a + b = \text{const}$ act on pairwise orthogonal row and column subspaces, so the operator norm of their sum is the \emph{maximum} of their individual operator norms:
+\[
+\Bigl\|\sum_{a+b = \lfloor \log_2(4X) \rfloor - m} \widetilde{\mathbf{\Delta}}_{2^a, 2^b}\Bigr\|_2 \;\ll\; \max_{a + b = \lfloor \log_2(4X)\rfloor - m} \frac{2^{-m}}{\sqrt{\max(1, a)\max(1, b)}} \;\ll\; \frac{2^{-m}}{\log X}
+\]
+(for small $a \le \sqrt{\log X}$ or $b \le \sqrt{\log X}$, note that $Q \le z = X^\theta$ implies $a + b \le 2\theta\log_2 X$, and the corner where $P \le X^{\varepsilon}$ has $PQ \le X^{\theta + \varepsilon} \ll X^{1 - \eta}$, giving exponential saving $X^{-\eta}$). Summing geometrically over $m \ge 0$ yields $\|\widetilde{\mathbf{\Delta}}\big|_{PQ \le 4X}\|_2 \ll (\log X)^{-1}$.
+
+\medskip\noindent\textbf{Region II ($PQ > 4X$, possible only when $\theta > \tfrac{1}{2}$).}
+Since $P, Q \le z = X^\theta$ and $PQ > 4X$, both $P$ and $Q$ satisfy $4 X^{1 - \theta} < P, Q \le X^\theta$. By symmetry assume $P \le Q$. For every $p \sim P, q \sim Q$, $pq > X$, so
+\[
+C_{pq}(X) - \frac{2X}{pq} = \Bigl(\mathbf{1}_{[0, X/(pq)]}\!\Bigl(\Bigl\{\frac{-h\overline{p}}{q}\Bigr\}\Bigr) - \frac{X}{pq}\Bigr) + \Bigl(\mathbf{1}_{[0, X/(pq)]}\!\Bigl(\Bigl\{\frac{-h\overline{q}}{p}\Bigr\}\Bigr) - \frac{X}{pq}\Bigr).
+\]
+We bound the bilinear form of the first indicator against arbitrary unit vectors $c, d$; the second is symmetric. Fix a smoothing degree $A := \frac{PQ}{X} L$ with $L := X^{\eta}$ ($\eta > 0$ small). Using Vaaler's trigonometric polynomials~\cite{Vaaler1985} of degree $A$ approximating $\mathbf{1}_{[0, \delta]}(x) - \delta$ (with $\delta = \delta(p, q) := \frac{X}{pq}$), we obtain for every $(p, q)$:
+\begin{align*}
+\Bigl|\mathbf{1}_{[0, \delta]}\!\Bigl(\Bigl\{\frac{-h\overline{p}}{q}\Bigr\}\Bigr) - \delta
+&- \sum_{1 \le |a| \le A} \hat{w}_A(a; \delta)\,\e\!\Bigl(\frac{-a h \overline{p}}{q}\Bigr)\Bigr| \\
+&\le\; \frac{1}{A + 1} + \sum_{1 \le |a| \le A} \frac{1}{A + 1}\Bigl(1 - \frac{|a|}{A+1}\Bigr)\e\!\Bigl(\frac{-a h \overline{p}}{q}\Bigr) \cdot \tilde{\psi}(a; \delta),
+\end{align*}
+where $|\hat{w}_A(a; \delta)| \ll \min(\delta, |a|^{-1})$ splits explicitly into $\frac{\Phi(a/A)}{2\pi i a}\bigl(1 - \e(-a X / (pq))\bigr)$.
+
+\emph{(a) Approximation error $\frac{1}{A+1} \le \frac{X}{PQ \cdot L}$:} by Cauchy--Schwarz,
+\[
+\frac{1}{X} \cdot \frac{X}{PQ \cdot L} \sum_{p \sim P}\sum_{q \sim Q} |c_p||d_q|\sqrt{pq} \;\ll\; \frac{1}{PQ \cdot L} \|c\|_2 \|d\|_2 \left(\sum_{p\sim P} p\right)^{1/2}\!\left(\sum_{q\sim Q} q\right)^{1/2} \;\ll\; \frac{1}{L \log X} = \frac{X^{-\eta}}{\log X}.
+\]
+
+\emph{(b) Trilinear Kloosterman-fraction sum:} split $1 \le |a| \le A$ into $O(\log X)$ dyadic intervals $a \sim A_1 \le A$, separating the ranges $A_1 \le A_0 := PQ/X$ and $A_0 < A_1 \le A = A_0 L$.
+
+\emph{Case $A_1 \le A_0 = PQ/X$:} Write $1 - \e(-a\delta) = 2\pi i a \delta \int_0^1 \e(-v a \delta)\,dv$ with $\delta = X/(pq)$, so the factor $2\pi i a$ cancels and $X$ cancels against $1/X$:
+\begin{align*}
+\frac{1}{X}\sum_{p\sim P}\sum_{q\sim Q} c_p d_q \sqrt{pq} &\sum_{a \sim A_1} \frac{\Phi(a/A)}{2\pi i a}\bigl(1 - \e(-a\delta)\bigr)\,\e\!\Bigl(\frac{-a h \overline{p}}{q}\Bigr) \\
+&= \int_0^1 \sum_{a\sim A_1}\sum_{p\sim P}\sum_{q\sim Q} \Phi\!\Bigl(\frac{a}{A}\Bigr)\frac{c_p}{\sqrt{p}}\frac{d_q}{\sqrt{q}}\,\e\!\Bigl(\frac{-a h \overline{p}}{q} - \frac{v a X}{pq}\Bigr)\,dv.
+\end{align*}
+For each fixed $v \in [0, 1]$, set $\alpha_p := c_p / \sqrt{p}$ ($\|\alpha\|_2 \asymp P^{-1/2}\|c\|_2$), $\beta_q := d_q / \sqrt{q}$ ($\|\beta\|_2 \asymp Q^{-1/2}\|d\|_2$), and $\nu_a := \Phi(a/A)$ ($\|\nu\|_2 \ll A_1^{1/2}$). The smooth phase $f_{a, v}(p, q) := -v a X / (pq)$ satisfies condition~(1.3) of Bettin--Chandee~\cite{BettinChandee2018} uniformly in $v \in [0, 1]$ with $X_{\mathrm{BC}} \asymp A_1 X$, giving prefactor $(1 + (|h|A_1 + A_1 X)/(PQ))^{1/2} \ll_h (1 + A_1/A_0)^{1/2} \ll 1$. Applying Theorem~1 and Remark~1 of~\cite{BettinChandee2018} (with $P \le Q$) and integrating over $v \in [0, 1]$ yields
+\[
+\ll_{h,\varepsilon} X^\varepsilon\,\Bigl(\frac{A_1}{PQ}\Bigr)^{1/2}\Bigl[(A_1 PQ)^{7/20} Q^{1/4} + (A_1 PQ)^{3/8} (A_1 Q)^{1/8}\Bigr]\|c\|_2\|d\|_2.
+\]
+Since the exponent of $A_1$ is strictly positive in both terms ($17/20$ and $1$), the maximum over $A_1 \le A_0$ is attained at $A_1 = A_0 = PQ/X$, where $(A_0/(PQ))^{1/2} = X^{-1/2}$.
+
+\emph{Case $A_0 < A_1 \le A = A_0 L$:} Here $|a|^{-1} < X/(PQ)$, so we split $1 - \e(-a\delta)$ directly into its two terms, setting $\alpha_p := c_p\sqrt{p}$ ($\|\alpha\|_2 \asymp P^{1/2}\|c\|_2$), $\beta_q := d_q\sqrt{q}$ ($\|\beta\|_2 \asymp Q^{1/2}\|d\|_2$), and $\nu_a := \Phi(a/A)/(2\pi i a)$ ($\|\nu\|_2 \ll A_1^{-1/2}$). The prefactor in Remark~1 of~\cite{BettinChandee2018} is $(1 + (|h|A_1 + A_1 X)/(PQ))^{1/2} \ll_h (1 + L)^{1/2} \ll X^{\eta/2}$, giving
+\[
+\ll_{h,\varepsilon} \frac{X^{\varepsilon + \eta/2}}{X}\Bigl(\frac{PQ}{A_1}\Bigr)^{1/2}\Bigl[(A_1 PQ)^{7/20} Q^{1/4} + (A_1 PQ)^{3/8} (A_1 Q)^{1/8}\Bigr]\|c\|_2\|d\|_2.
+\]
+Here the power of $A_1$ is $-3/20 < 0$ in the first term and $0$ in the second, so the bound at $A_1 = A_0 = PQ/X$ (where $\frac{1}{X}(PQ/A_0)^{1/2} = X^{-1/2}$) dominates up to $X^\varepsilon$.
+
+Combining both cases at $A_1 = A_0 = PQ/X$ (the trigonometric sum in Vaaler's majorant error term $\frac{1}{A+1}\sum_{1\le |a|\le A}(1-\frac{|a|}{A+1})\cdots$ falls into the exact same two-case split with no larger weights), we obtain
+\begin{align*}
+\bigl|c^\top \widetilde{\mathbf{\Delta}}_{P,Q} d\bigr|
+&\ll_{h,\varepsilon} \Bigl(\frac{X^{-\eta}}{\log X} + X^{\varepsilon + \eta/2 - 1/2}\Bigl[\Bigl(\frac{P^2 Q^2}{X}\Bigr)^{7/20} Q^{1/4} + \Bigl(\frac{P^2 Q^2}{X}\Bigr)^{3/8}\Bigl(\frac{P Q^2}{X}\Bigr)^{1/8}\Bigr]\Bigr)\|c\|_2\|d\|_2 \\
+&= \Bigl(\frac{X^{-\eta}}{\log X} + X^{\varepsilon + \eta/2}\bigl[X^{-17/20} P^{7/10} Q^{19/20} + X^{-1} P^{7/8} Q\bigr]\Bigr)\|c\|_2\|d\|_2.
+\end{align*}
+Since $P \le Q \le X^\theta$ and $\theta < \frac{17}{33} < \frac{8}{15}$, the Kloosterman exponents are bounded by $\frac{33\theta - 17}{20} + \varepsilon + \frac{\eta}{2}$ and $\frac{15\theta - 8}{8} + \varepsilon + \frac{\eta}{2}$. Balancing $X^{-\eta}$ against $X^{(33\theta - 17)/20 + \eta/2}$ by choosing $\eta := \frac{17 - 33\theta}{30} > 0$ yields $\|\widetilde{\mathbf{\Delta}}_{P,Q}\|_2 \ll_{h,\theta,\varepsilon} X^{(33\theta - 17)/30 + \varepsilon}$. Summing over the $O((\log X)^2)$ dyadic pairs $(P, Q)$ completes the proof of Theorem~\ref{thm:spec}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:frob} and Corollary~\ref{cor:tk}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:frob}]
+Split $\Tr(\mathbf{\Delta}_{\mathrm{cruz}}^2) = \sum_{p \neq q} (\mathbf{\Delta}_{\mathrm{cruz}})_{pq}^2$ into $pq \le 2X + h$ and $pq > 2X + h$. For $pq \le 2X + h$, $|C_{pq} - 2X/(pq)| \le 2$ gives
+\[
+\sum_{\substack{p, q \le z \\ pq \le 2X + h}} (\mathbf{\Delta}_{\mathrm{cruz}})_{pq}^2 \;\ll\; \frac{1}{X^2} \sum_{\substack{p, q \le z \\ pq \le 2X + h}} pq \;\ll\; \frac{1}{X^2} \sum_{p \le z} p \cdot \frac{(2X/p)^2}{\log(2X/p)} \;\ll\; \frac{\log\log X}{\log X} = o(1).
+\]
+For $pq > 2X + h$ (with $p, q > h$), Lemma~\ref{lem:antithetic}(2) gives $C_{pq}(X) \in \{0, 1\}$, so $C_{pq}(X)^2 = C_{pq}(X)$ identically! Expanding $(C_{pq} - \frac{2X}{pq})^2 = C_{pq}(1 - \frac{4X}{pq}) + \frac{4X^2}{(pq)^2}$ and using $\sigma_p \sigma_q = \frac{2}{\sqrt{pq}}(1 + O(p^{-1} + q^{-1}))$ yields
+\[
+\sum_{\substack{p, q \le z \\ pq > 2X + h}} (\mathbf{\Delta}_{\mathrm{cruz}})_{pq}^2
+= \bigl(1 + O(X^{\theta - 1})\bigr) \sum_{\substack{p, q \le z \\ pq > 2X + h}} \left[\frac{pq}{4X^2}\Bigl(1 - \frac{4X}{pq}\Bigr)\Bigl(C_{pq}(X) - \frac{2X}{pq}\Bigr) + \frac{1}{2X}\Bigl(1 - \frac{2X}{pq}\Bigr)\right].
+\]
+The second term is $\frac{1}{2X}\sum_{pq > 2X + h}(1 - \frac{2X}{pq}) = (1 + o(1))\frac{\pi(z)^2}{2X}$, since $\theta > \tfrac{1}{2}$ forces $z^2 = X^{2\theta} \gg X$ so that all but $o(\pi(z)^2)$ pairs $(p, q) \in \mathcal{P}_h(z)^2$ satisfy $pq > 2X$ with $2X/(pq) = o(1)$. For the first term, split into dyadic boxes with $PQ > 4X$ (covered by Theorem~\ref{thm:spec}) and transitional pairs with $pq > 2X + h$ lying in boxes $PQ \le 4X$ (which necessarily satisfy $pq \le 16X$ and contribute $\ll \frac{1}{X^2}\sum_{pq \le 16X} pq \ll \frac{\log\log X}{\log X} = o(1)$ trivially). On the blocks $PQ > 4X$, decompose $(1 - \frac{4X}{pq})$ into two bilinear forms in $\widetilde{\mathbf{\Delta}}\big|_{PQ > 4X}$:
+\[
+\frac{1}{2X}\,v^\top \widetilde{\mathbf{\Delta}}\big|_{PQ > 4X}\, v \;-\; 2\,w^\top \widetilde{\mathbf{\Delta}}\big|_{PQ > 4X}\, w,
+\]
+where $v_p := \sqrt{p}$ and $w_p := 1/\sqrt{p}$. Since $\|v\|_2^2 = \sum_{p \le z} p \sim \frac{z^2}{2\log z} \asymp \pi(z)^2 \log X$ and $\|w\|_2^2 = \sum_{p \le z} \frac{1}{p} \sim \log\log X$, Theorem~\ref{thm:spec} (which gives $\|\widetilde{\mathbf{\Delta}}\big|_{PQ > 4X}\|_2 \ll X^{-\delta'}$ for any $\delta' < (17 - 33\theta)/30$) bounds their sum by
+\[
+\ll \Bigl(\frac{\|v\|_2^2}{X} + \|w\|_2^2\Bigr)\bigl\|\widetilde{\mathbf{\Delta}}\big|_{PQ > 4X}\bigr\|_2
+\;\ll\; \frac{\pi(z)^2}{X}\,(\log X)\,X^{-\delta'} \;=\; o\!\left(\frac{\pi(z)^2}{2X}\right).
+\]
+This proves~\eqref{eq:frob_asymp} unconditionally for every $\theta \in (\tfrac{1}{2}, \tfrac{17}{33})$.
+
+Finally, for~\eqref{eq:trace_div}: since $\theta < \tfrac{17}{33} < 1$, Kubilius--Hildebrand gives $\lambda_{\min}(\mathbf{G}_{\mathrm{same}}) \ge c_\theta > 0$ for all sufficiently large $X$, while $\|\mathbf{\Delta}_{\mathrm{cruz}}\|_2 \to 0$ by Theorem~\ref{thm:spec}. Expanding the Neumann series
+\[
+(\mathbf{G}_{\mathrm{same}} + \mathbf{\Delta}_{\mathrm{cruz}})^{-1} - \mathbf{G}_{\mathrm{same}}^{-1} = -\mathbf{G}_{\mathrm{same}}^{-1} \mathbf{\Delta}_{\mathrm{cruz}} \mathbf{G}_{\mathrm{same}}^{-1} + \mathbf{G}_{\mathrm{same}}^{-1} \mathbf{\Delta}_{\mathrm{cruz}} \mathbf{G}_{\mathrm{same}}^{-1} \mathbf{\Delta}_{\mathrm{cruz}} \mathbf{G}_{\mathrm{same}}^{-1} + \mathbf{R},
+\]
+we observe:
+\begin{enumerate}
+    \item Write $\mathbf{G}_{\mathrm{same}} = \mathbf{D} + \mathbf{\Delta}_{\mathrm{same}}$, where $\|\mathbf{I}_M - \mathbf{D}\|_F^2 = \sum_{p \le z} (1 - D_{pp})^2 \ll \frac{1}{X^2}\sum_{p \le z} p^2 \ll \frac{z^3}{X^2 \log z} = o(1)$ (since $\theta < \tfrac{2}{3}$) and $\|\mathbf{\Delta}_{\mathrm{same}}\|_F = O_\theta(1)$. Hence $\mathbf{G}_{\mathrm{same}}^{-2} = \mathbf{I}_M + \mathbf{E}_1$ with $\|\mathbf{E}_1\|_F = O_\theta(1)$. Since $\Tr(\mathbf{\Delta}_{\mathrm{cruz}}) = 0$, the linear term satisfies $|\Tr(\mathbf{G}_{\mathrm{same}}^{-2}\mathbf{\Delta}_{\mathrm{cruz}})| = |\Tr(\mathbf{E}_1 \mathbf{\Delta}_{\mathrm{cruz}})| \le \|\mathbf{E}_1\|_F \|\mathbf{\Delta}_{\mathrm{cruz}}\|_F = O_\theta(\|\mathbf{\Delta}_{\mathrm{cruz}}\|_F) = o(\|\mathbf{\Delta}_{\mathrm{cruz}}\|_F^2)$.
+    \item Similarly, writing $\mathbf{G}_{\mathrm{same}}^{-1} = \mathbf{I}_M + \mathbf{E}_2$ with $\|\mathbf{E}_2\|_F = O_\theta(1)$, the quadratic term satisfies $\Tr(\mathbf{G}_{\mathrm{same}}^{-1}\mathbf{\Delta}_{\mathrm{cruz}}\mathbf{G}_{\mathrm{same}}^{-1}\mathbf{\Delta}_{\mathrm{cruz}}\mathbf{G}_{\mathrm{same}}^{-1}) = \Tr(\mathbf{\Delta}_{\mathrm{cruz}}^2) + O_\theta(\|\mathbf{\Delta}_{\mathrm{cruz}}\|_2 \|\mathbf{\Delta}_{\mathrm{cruz}}\|_F) = (1 + o(1))\Tr(\mathbf{\Delta}_{\mathrm{cruz}}^2)$.
+    \item The cubic and higher remainder satisfies $|\Tr(\mathbf{R})| \ll_\theta \|\mathbf{\Delta}_{\mathrm{cruz}}\|_2 \|\mathbf{\Delta}_{\mathrm{cruz}}\|_F^2 = o(\|\mathbf{\Delta}_{\mathrm{cruz}}\|_F^2)$.
+\end{enumerate}
+Combining these three bounds yields~\eqref{eq:trace_div}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:tk}]
+Weyl's inequality for Hermitian matrices immediately gives $|\lambda_k(\mathbf{G}^{(2)}) - \lambda_k(\mathbf{G}_{\mathrm{same}})| \le \|\mathbf{\Delta}_{\mathrm{cruz}}\|_2 \to 0$ uniformly in $k$ by Theorem~\ref{thm:spec}. Since $\mathbf{G}_{\mathrm{same}}$ differs from $\mathbf{G}^{(1)}$ only by removing the finite set $p \mid h$ and scaling by $\sqrt{(1-1/p)/(1-2/p)} = 1 + O(1/p)$ (a compact Hilbert--Schmidt perturbation whose effect on the limiting integral operator on $L^2([0, \theta])$ vanishes as $X \to \infty$), the extreme eigenvalues of $\mathbf{G}^{(2)}(X, X^\theta)$ converge to the Kubilius--Hildebrand--Lee extreme spectrum.
+\end{proof}
+
+\section{Empirical Spectrum up to $X = 10^{18}$ and the Smooth $p \pm 1$ Edge Mode}\label{sec:num}
+
+Beyond the unconditional Bettin--Chandee window $\theta < \frac{17}{33}$, we computed the exact operator $\mathbf{\Delta}_{\mathrm{cruz}}(X, X^{1/u})$ on the full prime set $3 \le p \le X^{1/u}$ up to $X = 10^8$ ($M \le 19{,}243$), on the complete super-hyperbolic block $p \in (\sqrt{X}, X^{2/3}]$ at $X = 10^9$ ($M = 75{,}097$ primes, $2.82 \times 10^9$ pairs) via segmented sparse sieving plus rank-$2$ Lanczos, and directly at $X = 10^{12}, 10^{15}, 10^{18}$ via the exact $O(1)$-per-pair CRT formula of Lemma~\ref{lem:antithetic} in 128-bit OpenMP C++17. All computations are reproducible from the accompanying scripts \texttt{cross\_arm\_outliers\_1e6.py}, \texttt{verify\_artigo1\_theorems.py}, \texttt{cross\_arm\_1e12.cpp}, and \texttt{cross\_arm\_1e18.cpp}.
+
+\begin{table}[h]
+\centering
+\caption{Verification of the universal variance law $V(t)$ directly at $X = 10^{18}$ ($h = 2$, $72 \times 10^6$ exact 128-bit pairs across $12{,}000$ primes in $8$ consecutive bands spanning $[0.5\sqrt{X},\, 8\sqrt{X}]$; the three additional computed bins $(0.80, 1.00]$, $(1.70, 1.95]$, and $(6.0, 15.0]$ match $V(t)$ to $+0.00001$, $-0.00011$, and $+0.00042$, respectively, with identical $3$--$5$ digit agreement at $X = 10^{15}$). On the full prime block $p, q \in (10^6, 10^{6.12}]$ ($M = 22{,}816$, $260.3 \times 10^6$ exact pairs at $X = 10^{12}$, all inside the antithetic well $1 < pq/10^{12} \le 1.74$), $\Tr(\mathbf{\Delta}_{\mathrm{cruz}}^2) = 3.9\times 10^{-5}$ matches $\sum V(pq/10^{12})/(2\cdot 10^{12})$ to $+0.0008\%$.}
+\smallskip
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Bin $t = pq/10^{18}$ & Exact pairs & Measured $2X\,\E[\Delta_{\mathrm{cruz}}^2]$ & Theoretical $V(t)$ & Diff \\
+\midrule
+$(0.20, 0.80]$ & $11{,}248{,}500$ & $0.02689$ & $0.02689$ & $+0.00001$ \\
+$(1.00, 1.30]$ & $7{,}874{,}250$ & $0.06689$ & $0.06692$ & $-0.00003$ \\
+$(1.30, 1.70]$ & $7{,}874{,}250$ & $0.15188$ & $0.15189$ & $-0.00001$ \\
+$(1.95, 2.05]$ & $3{,}374{,}250$ & $0.00010$ & $0.00011$ & $-0.00001$ \\
+$(2.40, 3.20]$ & $6{,}750{,}000$ & $0.24844$ & $0.24840$ & $+0.00004$ \\
+$(3.20, 6.00]$ & $10{,}124{,}250$ & $0.51074$ & $0.51074$ & $+0.00000$ \\
+$(15.0, 40.0]$ & $4{,}500{,}000$ & $0.90208$ & $0.90179$ & $+0.00029$ \\
+$(40.0, 100.0]$ & $1{,}124{,}250$ & $0.96937$ & $0.96875$ & $+0.00062$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Full-matrix scaling ($h = 2$, $3 \le p \le X^{1/u}$, plus the complete super-hyperbolic block $p \in (\sqrt{X}, X^{2/3}]$ marked $\dagger$ at $X = 10^9$) of $\|\mathbf{\Delta}_{\mathrm{cruz}}\|_F$, $\lambda_{\max}(\mathbf{\Delta}_{\mathrm{cruz}})$, exact kurtosis $\kappa = M\Tr(\mathbf{\Delta}_{\mathrm{cruz}}^4)/\Tr(\mathbf{\Delta}_{\mathrm{cruz}}^2)^2$, and comparison against a symmetric random-sign null model having \emph{identical entry magnitudes} $|\Delta_{\mathrm{cruz}, pq}|$ on all $p \neq q$.}
+\smallskip
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$u$ & $X$ & $M$ & $\|\mathbf{\Delta}_{\mathrm{cruz}}\|_F$ & $\lambda_{\max}$ & $\lambda_{\max}^{\mathrm{rnd}}$ & Wigner edge & $\kappa_{\mathrm{real}}$ & $\kappa_{\mathrm{rnd}}$ \\
+\midrule
+$1.50$ & $10^5$ & $324$ & $0.5366$ & $0.0723$ & $0.0663$ & $0.0596$ & $2.439$ & $2.382$ \\
+$1.50$ & $10^6$ & $1{,}228$ & $0.7258$ & $0.0495$ & $0.0440$ & $0.0414$ & $2.246$ & $2.209$ \\
+$1.50$ & $10^7$ & $4{,}796$ & $0.9623$ & $0.0327$ & --- & $0.0278$ & --- & --- \\
+$1.50$ & $10^8$ & $19{,}243$ & $1.2785$ & $0.0208$ & --- & $0.0184$ & --- & --- \\
+$1.50^\dagger$ & $10^9$ & $75{,}097$ & $1.6543$ & $0.0134$ & --- & $0.0121$ & --- & --- \\
+$1.35$ & $10^5$ & $675$ & $1.3479$ & $0.1353$ & $0.1093$ & $0.1038$ & $2.262$ & $2.126$ \\
+$1.35$ & $10^6$ & $3{,}038$ & $2.0333$ & $0.0990$ & $0.0787$ & $0.0738$ & $2.215$ & $2.063$ \\
+$1.25$ & $4\cdot 10^5$ & $3{,}276$ & $3.5106$ & $0.1660$ & $0.1325$ & $0.1227$ & $2.297$ & $2.056$ \\
+$1.25$ & $10^6$ & $6{,}325$ & $4.3306$ & $0.1594$ & --- & $0.1089$ & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two empirical features stand out beyond the proved range $\theta < \frac{17}{33}$:
+\begin{enumerate}
+    \item \textbf{Continued spectral decay and Wigner bulk:} Even at $u = 1.25$ ($\theta = 0.80$), where $\|\mathbf{\Delta}_{\mathrm{cruz}}\|_F = 4.331$, the spectral norm trends downward from $0.2280$ ($X = 4\cdot 10^3$) to $0.1594$ ($X = 10^6$) (with a mild finite-size uptick $0.2009 \to 0.2118$ between $2\cdot 10^4$ and $10^5$). At $u = 1.50$, the full-matrix spectral norm decays cleanly to $0.0208$ at $X = 10^8$ ($M = 19{,}243$, where converged Lanczos gives $\lambda_{\min} = -0.01850$ versus the Wigner edge $-0.01843$, with $|\lambda_{\min}|/\text{Wigner}$ approaching $1$ from $1.055$ at $10^6$ and $1.019$ at $10^7$ to $1.003$ at $10^8$, while $\lambda_{\max}/\text{Wigner}$ shrinks from $1.19\times$ to $1.13\times$), and on the complete super-hyperbolic block $p \in (31{,}623,\, 10^6]$ at $X = 10^9$ ($M = 75{,}097$, $82.1 \times 10^6$ active collision pairs, Frobenius norm $1.6543$ vs.\ theoretical $1.6546$, error $-0.021\%$) it decays further to $\lambda_{\max} = 0.01341$ ($1.111\times$ Wigner; $\lambda_{\min} = -0.01194$, $0.989\times$ Wigner). On consecutive $5{,}000$-prime blocks starting at $p_0 \approx 10\sqrt{X}$ across $X = 10^6, 10^8, 10^{10}, 10^{12}, 10^{15}, 10^{18}$ (where $t = pq/X$ narrows from $[100, 3841]$ at $10^6$ to $[100.0, 100.0]$ at $10^{18}$), $\lambda_{\max}/\text{Wigner}$ tightens monotonically from $1.50\times$ down to $1.059\times$ ($10^{12}$), $1.043\times$ ($10^{15}$), and $1.028\times$ ($10^{18}$). Across the full matrices in Table~2, the fourth-moment kurtosis stabilizes near $2.2$--$2.3$ (against $2.209$--$2.382$ at $u = 1.50$ and $2.056$--$2.063$ for the two larger $u \le 1.35$ matrices under the identical-magnitude random-sign null model, approaching the Wigner semicircle value $2.0$).     Across all $11$ configurations in \texttt{cross\_arm\_outliers\_1e6.py}, the excess of $\lambda_{\max}$ over the identical-magnitude random-sign null ranges from $+2.7\%$ ($u = 1.50, X = 2\cdot 10^4$) and $+6.8\%$ ($u = 1.50, X = 4\cdot 10^5$) up to $+12.5\%$ ($u = 1.50, X = 10^6$) and $+22.0\%$--$+25.8\%$ for $u \in \{1.25, 1.35\}$ ($X \ge 10^5$).
+        \item \textbf{Heuristic arithmetic edge excess from smooth $p \pm 1$ primes:} Zeroing out all twin-prime entries $|q - p| = 2$ above the hyperbola leaves $\lambda_{\max}$ virtually unchanged ($0.15936 \to 0.15874$ at $X = 10^6, u = 1.25$). Instead, the top eigenvector $v_{\max}$ is supported ($>98\%$) on $p > \sqrt{X}$ and delocalizes broadly across the large primes ($\operatorname{IPR} = 0.000040 \approx 3/M$ at $X = 10^9$, where the top $100$ entries carry $2.4\%$ of the $\ell^2$ mass), while its largest components systematically select primes whose shift $p + 1$ or $p - 1$ is ultra-smooth: at $X = 10^8, u = 1.50$, five of the top six components satisfy $p + 1 \equiv 0 \pmod{210}$ ($201599, 181439, 204749, 180179, 188999$), whereas at $X = 10^9$ ($p > \sqrt{X}$ block) $v_{\max}$ switches symmetrically to the $p - 1$ cluster, with five of the top six components satisfying $p - 1 \equiv 0 \pmod{210}$ ($960961 = 32\cdot 30030 + 1$, $957601$, $917281$, $982801$, and the $7$-smooth shifted prime $940801$). Heuristically, when $p \equiv \mp 1 \pmod{Q}$ for a smooth modulus $Q$, multiples $ap \pm 2$ become $Q$-rough, boosting rational collisions $ap \pm 2 = bq$ with large primes $q \in (\sqrt{X}, z]$. Consistent with a collective collision-cycle mechanism (though also changing the $t$-range from $t \approx 100$ to $t \in [4, 100]$), diluting $5{,}000$ primes across $50$ spaced sub-bands in $[2\sqrt{X}, 10\sqrt{X}]$ at $X = 10^9, 10^{12}, 10^{15}, 10^{18}$ removes the edge excess ($\lambda_{\max}/\text{Wigner} \in [1.001, 1.009]$, $\operatorname{IPR} \in [0.00063, 0.00065] \approx 3/M$). Testing uniform indicator vectors on $p > 2\sqrt{X}$, $p \equiv r \pmod{210}$ at $X = 4\cdot 10^5, u = 1.35$ shows that out of all $\varphi(210) = 48$ reduced residue classes, the top two Rayleigh quotients are $r = 209 \equiv -1 \pmod{210}$ ($R = +0.0348$, $|\langle v, v_{\max}\rangle| = 0.362$) and $r = 1 \equiv +1 \pmod{210}$ ($R = +0.0217$, overlap $0.002$ with $v_{\max}$, since $v_{\max}$ selects the $p + 1$ cluster at this scale), whereas typical classes are negative. Across the consecutive $5{,}000$-prime blocks starting at $p_0 \approx 10\sqrt{X}$ at $X = 10^6, 10^8, 10^{10}, 10^{12}, 10^{15}, 10^{18}$, $r \equiv \pm 1 \pmod{210}$ remain ranks \#1 and \#2 out of all $48$ classes at every single scale (and modulo $Q = 2{,}310$, ranks \#1 and \#2 out of $480$ classes at $10^6, 10^8, 10^{10}$, and $10^{15}$, with $r = 1$ remaining \#1 at $10^{12}$ while $r = 2309 \equiv -1$ is \#15, and $r = 2309$ returning to \#1 at $10^{18}$ while $r = 1$ is \#11).
+\end{enumerate}
+
+\noindent\textbf{Open problems.} (1) Extend Theorem~\ref{thm:spec} to $\theta \in [\tfrac{17}{33}, 1)$ (in particular, prove $\Tr(\mathbf{\Delta}_{\mathrm{cruz}}^4) = o(1)$ for $u \ge 3/2$ unconditionally via four-cycle estimates on $bp_j - ap_i = \pm h$); (2) establish the limiting empirical spectral distribution of $\sqrt{X / (2\pi(z))}\,\mathbf{\Delta}_{\mathrm{cruz}}(X, X^\theta)$ and quantify rigorously the edge excess generated by smooth $p \pm 1$ primes.
+
+\begin{thebibliography}{14}
+
+\bibitem{BettinChandee2018}
+S.~Bettin and V.~Chandee, \emph{Trilinear forms with Kloosterman fractions}, Adv.\ Math.\ \textbf{328} (2018), 1234--1262 (arXiv:1502.00769).
+
+\bibitem{DongRoblesZeindler2026}
+A.~Dong, N.~Robles, and D.~Zeindler, \emph{Bilinear forms with Kloosterman fractions and applications}, arXiv:2601.00292 (2026).
+
+\bibitem{DukeFriedlanderIwaniec1997}
+W.~Duke, J.~B.~Friedlander, and H.~Iwaniec, \emph{Bilinear forms with Kloosterman fractions}, Invent.\ Math.\ \textbf{128} (1997), 23--43.
+
+\bibitem{Elliott1979}
+P.~D.~T.~A.~Elliott, \emph{Probabilistic Number Theory I, II}, Springer, New York, 1979--1980.
+
+\bibitem{Elliott1985}
+P.~D.~T.~A.~Elliott, \emph{Arithmetic Functions and Integer Products}, Springer, New York, 1985.
+
+\bibitem{Hildebrand1983}
+A.~Hildebrand, \emph{An asymptotic formula for the variance of an additive function}, Math.\ Z.\ \textbf{183} (1983), 145--170.
+
+\bibitem{Kubilius1964}
+J.~Kubilius, \emph{Probabilistic Methods in the Theory of Numbers}, Transl.\ Math.\ Monogr.\ \textbf{11}, AMS, 1964.
+
+\bibitem{Kubilius1983a}
+J.~Kubilius, \emph{Estimating the second central moment for strongly additive arithmetic functions}, Litovsk.\ Mat.\ Sb.\ \textbf{23} (1983), no.~1, 122--133 (English transl.\ Lithuanian Math.\ J.\ \textbf{23} (1983), 61--69).
+
+\bibitem{Kubilius1983b}
+J.~Kubilius, \emph{Estimating the second central moment for any additive arithmetic functions}, Litovsk.\ Mat.\ Sb.\ \textbf{23} (1983), no.~2, 110--117 (English transl.\ Lithuanian Math.\ J.\ \textbf{23} (1983), 183--189).
+
+\bibitem{Kubilius1985}
+J.~Kubilius, \emph{Improved estimate of the second central moment for additive arithmetic functions}, Litovsk.\ Mat.\ Sb.\ \textbf{25} (1985), no.~3, 104--110 (English transl.\ Lithuanian Math.\ J.\ \textbf{25} (1985), 250--254).
+
+\bibitem{Lee1992}
+J.~Lee, \emph{The second central moment of additive functions}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{114} (1992), no.~4, 887--895.
+
+\bibitem{Pascadi2026}
+A.~Pascadi, \emph{Sums of Kloosterman fractions and applications}, arXiv:2611.34917 (2026).
+
+\bibitem{Vaaler1985}
+J.~D.~Vaaler, \emph{Some extremal functions in Fourier analysis}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{12} (1985), 183--216.
+
+\bibitem{Wright2026}
+T.~Wright, \emph{Trilinear Kloosterman fractions I: partially fixed moduli and unbalanced convolutions}, arXiv:2604.25177 (2026).
+
+\end{thebibliography}
+
+\end{document}
