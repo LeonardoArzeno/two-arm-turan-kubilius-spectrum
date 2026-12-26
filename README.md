@@ -1,18 +1,18 @@
-# The Two-Arm Tur?n?Kubilius Spectrum for n(n+h): Precision-Matrix Trace Divergence and Spectral Convergence up to ? < 17/33
+# The Two-Arm Turán–Kubilius Spectrum for n(n+h): Precision-Matrix Trace Divergence and Spectral Convergence up to θ < 17/33
 
 **Author:** Leonardo Arzeno ([ORCID 0009-0006-0536-4673](https://orcid.org/0009-0006-0536-4673))  
 **Date:** December 25, 2026 (`v1.0.0`)  
-**MSC 2020:** `Primary 11N37, 11K65; Secondary 11L05, 15B52`  
+**MSC 2020:** `Primary 11N37, 11K65; Secondary 11L05, 15B52`    
 **Repository:** https://github.com/LeonardoArzeno/two-arm-turan-kubilius-spectrum  
 **Zenodo DOI:** [10.5281/zenodo.25643569](https://doi.org/10.5281/zenodo.25643569) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25643569.svg)](https://doi.org/10.5281/zenodo.25643569)
 
 ## Overview
 
-Studies the normalized two-arm divisibility Gram matrix G^(2)(X, z) = D + Delta_same + Delta_cruz for prime indicators 1_{p | n(n+h)} (h >= 2 even, z = X^theta). Using Vaaler's approximation and Bettin?Chandee's trilinear Kloosterman-fraction bound, proves ||Delta_cruz||_2 -> 0, ||Delta_cruz||_F^2 ~ pi(z)^2/(2X), and precision-matrix trace divergence Tr((G^(2))^{-1} - G_same^{-1}) ~ pi(z)^2/(2X) throughout 1/2 < theta < 17/33, together with the antithetic-well variance law V(t) = (2 - t)(1 - 1/t) on (1, 2].
+Studies the normalized two-arm divisibility Gram matrix G^(2)(X, z) = D + Delta_same + Delta_cruz for prime indicators 1_{p | n(n+h)} (h >= 2 even, z = X^theta). Using Vaaler's approximation and Bettin–Chandee's trilinear Kloosterman-fraction bound, proves ||Delta_cruz||_2 -> 0, ||Delta_cruz||_F^2 ~ pi(z)^2/(2X), and precision-matrix trace divergence Tr((G^(2))^{-1} - G_same^{-1}) ~ pi(z)^2/(2X) throughout 1/2 < theta < 17/33, together with the antithetic-well variance law V(t) = (2 - t)(1 - 1/t) on (1, 2].
 
 ## Scope and Dependencies
 
-Self-contained on published results: Kubilius (1983/1985), Hildebrand (1983), Elliott (1985), Lee (1992), Vaaler (1985), and Bettin?Chandee (Adv. Math. 328, 2018).
+Self-contained on published results: Kubilius (1983/1985), Hildebrand (1983), Elliott (1985), Lee (1992), Vaaler (1985), and Bettin–Chandee (Adv. Math. 328, 2018).
 
 ## Repository Contents & MD5 Checksums
 
