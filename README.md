@@ -1,4 +1,4 @@
-# The Two-Arm Turán–Kubilius Spectrum for n(n+h): Precision-Matrix Trace Divergence and Spectral Convergence up to θ < 17/33
+# Spectral Decomposition, Cross-Arm Coupling, and Precision Trace Divergence of the Two-Arm Turán–Kubilius Matrix for n(n+h)
 
 **Author:** Leonardo Arzeno ([ORCID 0009-0006-0536-4673](https://orcid.org/0009-0006-0536-4673))  
 **Date:** December 25, 2026 (`v1.0.0`)  
